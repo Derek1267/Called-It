@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Called It</title>
+<title>Called It · NBA win probabilities</title>
 <meta name="description" content="Win probabilities for upcoming games, and a running score of how often they’re right.">
+<link rel="canonical" href="https://derek1267.github.io/Called-It/">
 <meta name="theme-color" content="#120c1f">
+<meta name="color-scheme" content="dark">
 <!-- Tab icon -->
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -14,32 +16,229 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Called It">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <!-- Shared-link preview -->
 <meta property="og:title" content="Called It">
 <meta property="og:description" content="Win probabilities for upcoming games, and a running score of how often they’re right.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Called It">
 <meta property="og:url" content="https://derek1267.github.io/Called-It/">
 <meta property="og:image" content="https://derek1267.github.io/Called-It/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Called It logo">
 <meta name="twitter:card" content="summary_large_image">
 <style>
+  :root{
+    --bg:#120c1f; --tile:#1e1036; --tile-2:#261547; --line:#33215a;
+    --purple:#7b3fe4; --purple-2:#9a6bf0; --gold:#f5b400;
+    --text:#ffffff; --muted:#d8d0f5; --dim:#a597d1;
+    --r:16px; --max:1040px;
+    --pad-x:max(20px,env(safe-area-inset-left));
+    --pad-x-r:max(20px,env(safe-area-inset-right));
+  }
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#120c1f;color:#ffffff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px}
-  main{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;max-width:560px}
-  img{width:128px;height:128px}
-  h1{margin:0;font-size:clamp(36px,8vw,56px);font-weight:800;letter-spacing:-0.02em}
-  p{margin:0;font-size:18px;line-height:1.5;color:#d8d0f5}
-  .soon{display:inline-block;padding:8px 16px;border-radius:999px;background:#7b3fe4;color:#ffffff;font-size:14px;font-weight:700}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
+  body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  img,svg{display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+  .skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--gold);color:#120c1f;font-weight:700;padding:10px 14px;border-radius:10px;text-decoration:none}
+  .skip:focus{top:max(12px,env(safe-area-inset-top))}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding-left:var(--pad-x);padding-right:var(--pad-x-r)}
+
+  /* Header */
+  header{padding-top:max(16px,env(safe-area-inset-top))}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-0.01em}
+  .brand img{width:36px;height:36px}
+  .nav-link{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
+  .nav-link:hover{border-color:var(--purple);color:var(--text);background:var(--tile)}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-top:56px;padding-bottom:72px}
+  .pill{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;background:var(--tile);border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  h1{margin:20px 0 16px;font-size:clamp(38px,6vw,60px);line-height:1.05;font-weight:800;letter-spacing:-0.03em}
+  h1 em{font-style:normal;color:var(--purple-2)}
+  .lede{margin:0 0 28px;font-size:clamp(17px,2vw,19px);color:var(--muted);max-width:34ch}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:48px;min-width:176px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;transition:transform .15s,background .2s,border-color .2s}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--purple);color:#fff}
+  .btn-primary:hover{background:#8a52ec}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--purple);background:var(--tile)}
+
+  /* Example game card */
+  .card{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:0 20px 60px -30px rgba(123,63,228,.6)}
+  .card-top{display:flex;justify-content:space-between;align-items:center;height:28px;margin-bottom:20px}
+  .tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  .tag-ex{background:var(--tile-2);color:var(--dim)}
+  .tag-win{background:rgba(245,180,0,.14);color:var(--gold)}
+  .team{display:grid;grid-template-columns:44px minmax(0,1fr) 64px;align-items:center;gap:14px;height:60px}
+  .badge{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+  .b-home{background:var(--purple);color:#fff}
+  .b-away{background:var(--tile-2);color:var(--muted);border:1px solid var(--line)}
+  .tn{display:flex;flex-direction:column;min-width:0}
+  .tn small{color:var(--dim);font-size:12px;line-height:1.3;white-space:nowrap}
+  .tn b{font-size:17px;line-height:1.3;white-space:nowrap}
+  .pct{text-align:right;font-variant-numeric:tabular-nums;font-weight:800;font-size:22px}
+  .pct.lo{color:var(--dim);font-weight:700}
+  .meter{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--tile-2);margin:14px 0 18px}
+  .meter span{display:block;height:100%}
+  .m-home{width:64%;background:linear-gradient(90deg,var(--purple),var(--purple-2))}
+  .result{display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 14px;border-radius:12px;background:var(--bg);font-size:14px;color:var(--muted)}
+  .result b{color:var(--text);font-variant-numeric:tabular-nums}
+  .ok{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:700;white-space:nowrap}
+  .ok svg{width:16px;height:16px}
+
+  /* Sections */
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  h2{margin:0 0 12px;font-size:clamp(28px,4vw,38px);line-height:1.15;letter-spacing:-0.02em}
+  .sub{margin:0 0 36px;color:var(--muted);font-size:17px;max-width:52ch}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:20px}
+  .step{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:24px;min-height:228px;transition:border-color .2s,transform .2s}
+  .step:hover{border-color:var(--purple);transform:translateY(-2px)}
+  .num{width:40px;height:40px;border-radius:12px;background:var(--purple);display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:18px}
+  .step h3{margin:0 0 8px;font-size:19px}
+  .step p{margin:0;color:var(--muted);font-size:15px}
+  .stat{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;height:148px;display:flex;flex-direction:column;justify-content:space-between}
+  .stat small{color:var(--dim);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+  .stat b{font-size:40px;line-height:1;font-variant-numeric:tabular-nums;color:var(--dim)}
+  .stat span{color:var(--muted);font-size:14px}
+  .note{margin:20px 0 0;color:var(--dim);font-size:14px}
+
+  footer{margin-top:auto;border-top:1px solid var(--line);padding:28px 0 max(28px,env(safe-area-inset-bottom))}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--dim);font-size:14px}
+  .foot a{color:var(--muted);text-decoration:none}
+  .foot a:hover{color:var(--text)}
+
+  /* Gentle fade-in */
+  .rise{animation:rise .6s ease-out both}
+  .rise.d2{animation-delay:.08s}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{animation:none}.step,.btn,.nav-link{transition:none}.step:hover{transform:none}}
+
+  /* Tablet */
+  @media (max-width:900px){
+    .hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:40px;padding-bottom:56px}
+    .lede{max-width:44ch}
+    .hero .card{max-width:480px;width:100%}
+    .step{min-height:0}
+  }
+  @media (max-width:760px){
+    .grid3{grid-template-columns:minmax(0,1fr)}
+    .step{min-height:0}
+    section{padding:56px 0}
+  }
+  /* Phone */
+  @media (max-width:480px){
+    .cta .btn{flex:1 1 100%}
+    .card{padding:20px}
+    .foot{flex-direction:column;align-items:flex-start;gap:6px}
+  }
+  /* Dual-screen phones (Surface Duo, folds) spanned across the hinge */
+  @media (horizontal-viewport-segments:2){
+    .wrap{max-width:none}
+    .hero.wrap{padding-left:0;padding-right:0;grid-template-columns:env(viewport-segment-width 0 0) env(viewport-segment-width 1 0);column-gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-width 0 0))}
+    .hero>*{margin:0 24px;max-width:none}
+    .grid3{grid-template-columns:minmax(0,1fr)}
+  }
 </style>
 </head>
 <body>
-<main>
-  <img src="logo.svg" alt="Called It logo" width="128" height="128">
-  <h1>Called It</h1>
-  <p>Win probabilities for upcoming games, and a running score of how often they’re right.</p>
-  <span class="soon">Coming soon</span>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./" aria-label="Called It home">
+      <img src="logo.svg" alt="" width="36" height="36">
+      <span>Called It</span>
+    </a>
+    <a class="nav-link" href="#how">How it works</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <div class="rise">
+      <span class="pill"><i aria-hidden="true"></i>Coming soon · NBA first</span>
+      <h1>Who wins tonight? <em>Called it.</em></h1>
+      <p class="lede">Win probabilities for upcoming games, and a running score of how often they’re right.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#how">See how it works</a>
+        <a class="btn btn-ghost" href="#score">The scoreboard</a>
+      </div>
+    </div>
+
+    <figure class="card rise d2" aria-label="Example of a game card" style="margin:0">
+      <div class="card-top">
+        <span class="tag tag-ex">Example</span>
+        <span class="tag tag-win">Final</span>
+      </div>
+      <div class="team">
+        <div class="badge b-home" aria-hidden="true">HOM</div>
+        <div class="tn"><small>Home</small><b>Home Team</b></div>
+        <div class="pct">64%</div>
+      </div>
+      <div class="team">
+        <div class="badge b-away" aria-hidden="true">AWY</div>
+        <div class="tn"><small>Away</small><b>Away Team</b></div>
+        <div class="pct lo">36%</div>
+      </div>
+      <div class="meter" role="img" aria-label="Home team 64 percent, away team 36 percent"><span class="m-home"></span></div>
+      <div class="result">
+        <span>Final <b>112–104</b></span>
+        <span class="ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Called it</span>
+      </div>
+    </figure>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">Every pick is made before tip-off and never changed afterwards, so the score is honest.</p>
+      <div class="grid3">
+        <article class="step">
+          <div class="num">1</div>
+          <h3>Team stats</h3>
+          <p>Each team’s season so far: scoring margin, shooting, turnovers and rebounds. Only games played before that day count.</p>
+        </article>
+        <article class="step">
+          <div class="num">2</div>
+          <h3>The model</h3>
+          <p>A logistic regression compares the two teams and turns the gap into a win probability for each side.</p>
+        </article>
+        <article class="step">
+          <div class="num">3</div>
+          <h3>The result</h3>
+          <p>After the final buzzer, each prediction sits next to what actually happened, and the score updates.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="score">
+    <div class="wrap">
+      <h2>The scoreboard</h2>
+      <p class="sub">How often the favourite won, measured against the simplest guess there is: always pick the home team.</p>
+      <div class="grid3">
+        <div class="stat"><small>Called It</small><b>—</b><span>Games picked right</span></div>
+        <div class="stat"><small>Home-team guess</small><b>—</b><span>Always picking the home team</span></div>
+        <div class="stat"><small>Brier score</small><b>—</b><span>Confidence check, lower is better</span></div>
+      </div>
+      <p class="note">The numbers fill in once the first games are graded.</p>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Called It</span>
+    <a href="https://byderek.ca">Made by Derek</a>
+  </div>
+</footer>
 </body>
 </html>

@@ -12,6 +12,6 @@ Win probabilities for upcoming games, and a running score of how often they’re
 | `icons/icon-192.png`, `icons/icon-512.png`, `icons/icon-maskable-512.png` | Android home-screen and installed-app icons (via `manifest.webmanifest`) |
 | `og.png` | The preview card when the link is shared (1200 × 630) |
 
-`index.html` is a placeholder with every tag already wired up. When you build the real page, keep the `<head>` lines between the comments so the tab icon, home-screen icon and link preview keep working.
+`index.html` is the landing page (coming soon). `404.html` is the page GitHub Pages shows for a wrong link, and `sitemap.xml` lists the site's pages for search engines. When you build the real page, keep the `<head>` lines between the comments so the tab icon, home-screen icon and link preview keep working.
 
-Brand colours: background `#1E1036`, purple `#7B3FE4`, gold accent `#F5B400`.
+Brand colours: page background `#120C1F`, logo tile `#1E1036`, purple `#7B3FE4`, gold accent `#F5B400`.
